@@ -2,3 +2,6 @@ target/
 .direnv/
 .devenv/
 .pre-commit-config.yaml
+.pytest_cache/
+__pycache__/
+*.egg-info/
