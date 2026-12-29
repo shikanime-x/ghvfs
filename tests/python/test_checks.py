@@ -1,4 +1,5 @@
 import sys
+from pathlib import Path
 from types import SimpleNamespace
 
 from ghvfs import checks
@@ -19,21 +20,38 @@ def test_run_checks_stops_at_first_failure(monkeypatch):
     calls = []
 
     def fake_run(command, **kwargs):
-        calls.append(command)
+        calls.append((command, kwargs))
         return SimpleNamespace(returncode=7)
 
     monkeypatch.setattr(checks.subprocess, "run", fake_run)
     assert checks.run_checks(rust=True) == 7
-    assert calls == checks.check_commands(rust=True)[:1]
+    assert calls == [
+        (
+            checks.check_commands(rust=True)[0],
+            {
+                "check": False,
+                "cwd": Path(checks.__file__).resolve().parents[2],
+            },
+        )
+    ]
 
 
 def test_run_checks_runs_every_suite(monkeypatch):
     calls = []
 
     def fake_run(command, **kwargs):
-        calls.append(command)
+        calls.append((command, kwargs))
         return SimpleNamespace(returncode=0)
 
     monkeypatch.setattr(checks.subprocess, "run", fake_run)
     assert checks.run_checks(rust=True) == 0
-    assert calls == checks.check_commands(rust=True)
+    assert calls == [
+        (
+            command,
+            {
+                "check": False,
+                "cwd": Path(checks.__file__).resolve().parents[2],
+            },
+        )
+        for command in checks.check_commands(rust=True)
+    ]
