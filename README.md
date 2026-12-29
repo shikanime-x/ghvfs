@@ -45,8 +45,12 @@ All three kind folders exist after a sync even when empty. Front matter is seria
 ## Check
 
 ```sh
-cargo test
+python3 -m pip install -e '.[dev]'
+python3 tools/check.py --rust
 ```
+
+Omit `--rust` to run only the Python suite. CI runs both suites on every
+pull request.
 
 The integration tests spin up a stub HTTP API on localhost (`GHVFS_API`) backed by a Python stdlib script, so they need no network or credentials. On Windows the stub-based tests are skipped; verify that target with a cross C toolchain:
 

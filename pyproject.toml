@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ghvfs"
+description = "Expose GitHub issues as a local tree of markdown files"
+requires-python = ">=3.11"
+dynamic = ["version"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<9"]
+
+[tool.setuptools]
+package-dir = {"" = "python"}
+packages = ["ghvfs"]
+
+[tool.setuptools.dynamic]
+version = {attr = "ghvfs.__version__"}
+
+[tool.pytest.ini_options]
+testpaths = ["tests/python"]
+addopts = "-ra"
