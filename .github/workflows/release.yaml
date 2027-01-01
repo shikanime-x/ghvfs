@@ -1,0 +1,23 @@
+name: Release
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+permissions:
+  contents: read
+"on":
+  push:
+    branches:
+      - main
+  workflow_dispatch: {}
+jobs:
+  ci:
+    uses: $/.github/workflows/ci.yaml
+  promote:
+    if: ${{ github.ref == 'refs/heads/main' && !failure() && !cancelled() }}
+    needs:
+      - ci
+    permissions:
+      contents: write
+    runs-on: ubuntu-slim
+    steps:
+      - uses: shikanime-labs/actions/promote@f74d23f45d2b249da391b14b54738d4f168d6fbc # v11.0.0
